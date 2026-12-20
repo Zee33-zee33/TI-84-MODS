@@ -1,0 +1,153 @@
+PROGRAM:TRIFUSE
+:While 1
+:{4,4}→dim([A])
+:Fill(0,[A])
+:0→S
+:0→O
+:3→D
+:Repeat O
+:For(J,1,D)
+:0→E
+:For(R,1,4)
+:For(C,1,4)
+:If [A](R,C)=0
+:E+1→E
+:End
+:End
+:If E>0
+:Then
+:randInt(1,E)→N
+:0→P
+:For(R,1,4)
+:For(C,1,4)
+:If [A](R,C)=0
+:Then
+:P+1→P
+:If P=N
+:Then
+:1→[A](R,C)
+:If randInt(1,10)=10
+:3→[A](R,C)
+:End
+:End
+:End
+:End
+:End
+:End
+:ClrHome
+:Output(1,1,"TRI FUSE")
+:Output(1,16,S)
+:Output(2,1,"MATCH THREE. TARGET 243")
+:For(R,1,4)
+:For(C,1,4)
+:If [A](R,C)=0
+:Then
+:Output(R+3,1+6*(C-1),".")
+:Else
+:Output(R+3,1+6*(C-1),[A](R,C))
+:End
+:End
+:End
+:Output(9,1,"ARROWS MOVE. CLEAR EXITS")
+:0→F
+:For(R,1,4)
+:For(C,1,4)
+:If [A](R,C)≥243
+:1→O
+:If [A](R,C)=0
+:1→F
+:End
+:End
+:If F=0
+:Then
+:For(R,1,4)
+:For(C,1,2)
+:If [A](R,C)=[A](R,C+1) and [A](R,C)=[A](R,C+2)
+:1→F
+:If [A](C,R)=[A](C+1,R) and [A](C,R)=[A](C+2,R)
+:1→F
+:End
+:End
+:If F=0 and O=0
+:2→O
+:End
+:If O=0
+:Then
+:0→K
+:Repeat K=24 or K=25 or K=26 or K=34 or K=45
+:getKey→K
+:End
+:If K=45
+:Return
+:0→D
+:For(I,1,4)
+:{0,0,0,0}→L₁
+:{0,0,0,0}→L₂
+:0→N
+:For(J,1,4)
+:I→R
+:J→C
+:If K=26
+:5-J→C
+:If K=25 or K=34
+:Then
+:J→R
+:I→C
+:If K=34
+:5-J→R
+:End
+:[A](R,C)→V
+:If V>0
+:Then
+:N+1→N
+:V→L₁(N)
+:End
+:End
+:1→P
+:1→J
+:While J≤N
+:L₁(J)→V
+:If J+2≤N
+:Then
+:If L₁(J+1)=V and L₁(J+2)=V
+:Then
+:3*V→V
+:S+V→S
+:J+2→J
+:End
+:End
+:V→L₂(P)
+:P+1→P
+:J+1→J
+:End
+:For(J,1,4)
+:I→R
+:J→C
+:If K=26
+:5-J→C
+:If K=25 or K=34
+:Then
+:J→R
+:I→C
+:If K=34
+:5-J→R
+:End
+:If [A](R,C)≠L₂(J)
+:1→D
+:L₂(J)→[A](R,C)
+:End
+:End
+:End
+:End
+:If O=1
+:Output(8,1,"243 REACHED")
+:If O=2
+:Output(8,1,"BOARD JAMMED")
+:Output(9,1,"ENTER REPLAY. CLEAR EXIT")
+:0→K
+:Repeat K=105 or K=45
+:getKey→K
+:End
+:If K=45
+:Return
+:End

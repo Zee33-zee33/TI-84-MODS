@@ -1,0 +1,89 @@
+PROGRAM:PIXELRUN
+:0→B
+:Lbl ST
+:{0,0,0,0,0,0,0}→L₁
+:2→P
+:0→S
+:1→D
+:ClrHome
+:Output(1,1,"PIXEL RACER")
+:Output(3,18,"DIST")
+:Output(5,18,"BEST")
+:Output(6,18,B)
+:Output(7,18,"PACE")
+:Output(10,1,"LEFT RIGHT     CLEAR EXIT")
+:For(R,3,9)
+:Output(R,1,"I    I    I    I")
+:End
+:2→U
+:Output(4,18,S)
+:Output(8,18,1)
+:Output(9,2+5*(P-1),"OOO")
+:startTmr→T
+:Lbl IN
+:getKey→K
+:If K=45
+:Return
+:P→Q
+:If K=24 and P>1
+:P-1→Q
+:If K=26 and P<3
+:P+1→Q
+:If Q≠P
+:Then
+:Output(9,2+5*(P-1),"   ")
+:Q→P
+:Output(9,2+5*(P-1),"OOO")
+:End
+:If checkTmr(T)<U
+:Goto IN
+:For(R,7,2,⁻1)
+:L₁(R-1)→L₁(R)
+:End
+:0→L₁(1)
+:D-1→D
+:If D≤0
+:Then
+:randInt(1,3)→L₁(1)
+:2→D
+:If S≥18
+:1→D
+:End
+:If L₁(7)=P
+:Goto GO
+:S+1→S
+:For(R,1,6)
+:Output(R+2,2,"   ")
+:Output(R+2,7,"   ")
+:Output(R+2,12,"   ")
+:If L₁(R)>0
+:Output(R+2,2+5*(L₁(R)-1),"XXX")
+:End
+:Output(4,18,S)
+:1→F
+:If S≥9
+:Then
+:2→F
+:1→U
+:End
+:If S≥18
+:3→F
+:Output(8,18,F)
+:startTmr→T
+:Goto IN
+:Lbl GO
+:If S>B
+:S→B
+:ClrHome
+:Output(2,1,"TRAFFIC COLLISION")
+:Output(4,1,"DISTANCE")
+:Output(4,11,S)
+:Output(5,1,"SESSION BEST")
+:Output(5,15,B)
+:Output(8,1,"ENTER REPLAY. CLEAR EXIT")
+:Repeat K=105 or K=45
+:getKey→K
+:End
+:If K=105
+:Goto ST
+:Return

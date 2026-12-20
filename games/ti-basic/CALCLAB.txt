@@ -1,0 +1,129 @@
+PROGRAM:CALCLAB
+:Lbl MN
+:Menu("CALCULUS LAB","SOLVE Y1=K",RT,"DERIVATIVE",DV,"DEFINITE INTEGRAL",IG,"TANGENT LINE",TN,"STATIONARY POINT",SP,"HELP",HP,"EXIT",EX)
+:Lbl RT
+:ClrHome
+:Disp "SOLVE Y1(X)=K"
+:Input "TARGET K",K
+:0→Z
+:Goto BR
+:Lbl SP
+:ClrHome
+:Disp "SOLVE Y1 PRIME=0"
+:1→Z
+:0→K
+:Lbl BR
+:Input "LEFT X",A
+:Input "RIGHT X",B
+:If A=B
+:Goto NF
+:If A>B
+:Then
+:A→M
+:B→A
+:M→B
+:End
+:If Z=0
+:Then
+:Y₁(A)-K→F
+:Y₁(B)-K→G
+:Else
+:nDeriv(Y₁,X,A)→F
+:nDeriv(Y₁,X,B)→G
+:End
+:A→M
+:If F=0
+:Goto RS
+:B→M
+:If G=0
+:Goto RS
+:If (F>0 and G>0) or (F<0 and G<0)
+:Goto NF
+:For(I,1,42)
+:A/2+B/2→M
+:If Z=0
+:Then
+:Y₁(M)-K→H
+:Else
+:nDeriv(Y₁,X,M)→H
+:End
+:If H=0
+:Then
+:M→A
+:M→B
+:Else
+:If (F>0 and H>0) or (F<0 and H<0)
+:Then
+:M→A
+:H→F
+:Else
+:M→B
+:End
+:End
+:End
+:A/2+B/2→M
+:Lbl RS
+:If Z=0
+:Then
+:Y₁(M)-K→H
+:Else
+:nDeriv(Y₁,X,M)→H
+:End
+:ClrHome
+:If abs(H)>10^(⁻7)
+:Disp "CHECK DISCONTINUITY"
+:Disp "X CANDIDATE",M
+:Disp "RESIDUAL",H
+:If Z=1
+:Disp "Y1 AT X",Y₁(M)
+:Goto BK
+:Lbl NF
+:ClrHome
+:Disp "NO BRACKET FOUND"
+:Disp "USE DISTINCT BOUNDS"
+:Disp "CHECK SIGN CHANGE"
+:Goto BK
+:Lbl DV
+:ClrHome
+:Input "X VALUE",A
+:nDeriv(Y₁,X,A)→M
+:ClrHome
+:Disp "NUMERIC SLOPE",M
+:Goto BK
+:Lbl IG
+:ClrHome
+:Input "FROM X",A
+:Input "TO X",B
+:0→M
+:If A<B
+:fnInt(Y₁,X,A,B)→M
+:If A>B
+:0-fnInt(Y₁,X,B,A)→M
+:ClrHome
+:Disp "SIGNED INTEGRAL",M
+:Goto BK
+:Lbl TN
+:ClrHome
+:Input "X VALUE",A
+:Y₁(A)→B
+:nDeriv(Y₁,X,A)→M
+:B-M*A→C
+:ClrHome
+:Disp "Y=M*X+B"
+:Disp "M",M
+:Disp "B",C
+:Goto BK
+:Lbl HP
+:ClrHome
+:Disp "ENTER F(X) IN Y1"
+:Disp "ROOT BRACKETS NEED"
+:Disp "OPPOSITE SIGNS"
+:Disp "REAL NUMERIC RESULTS"
+:Disp "VERIFY BREAKS AND"
+:Disp "SHARP CORNERS"
+:Lbl BK
+:Pause
+:Goto MN
+:Lbl EX
+:ClrHome
+:Return
