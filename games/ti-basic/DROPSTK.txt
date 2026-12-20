@@ -1,0 +1,170 @@
+PROGRAM:DROPSTK
+:Lbl ST
+:{8,8}→dim([A])
+:Fill(0,[A])
+:{⁻1,0,0,0,1,0,0,0,0,⁻1,0,0,1,0,0,0,⁻1,⁻1,0,⁻1,0,0,1,0,⁻1,0,0,0,1,0,0,1,0,0,1,0,0,1,1,1,⁻1,0,0,0,0,0,0,0}→L₁
+:8→dim(L₂)
+:8→dim(L₃)
+:{3,3,4,4,4,2}→L₄
+:0→S
+:0→L
+:0→P
+:ClrHome
+:Output(1,1,"DROP STACK")
+:Output(2,13,"SCORE")
+:Output(4,13,"ROWS")
+:Output(6,13,"LEVEL")
+:Output(8,13,"ENTER DROP")
+:Output(9,13,"CLEAR EXIT")
+:Lbl SP
+:Repeat Q≠P
+:randInt(1,6)→Q
+:End
+:Q→P
+:3→A
+:2→B
+:0→E
+:0→G
+:Goto CK
+:Lbl OK
+:A→X
+:B→Y
+:E→D
+:L₂→L₃
+:If G=0 or G=2
+:startTmr→T
+:If G≠3
+:Goto DR
+:Y+1→B
+:Goto HD
+:Lbl DR
+:[A]→[B]
+:For(I,1,L₄(P))
+:2→[B](L₃(2*I),L₃(2*I-1))
+:End
+:For(R,1,8)
+:"I"→Str1
+:For(C,1,8)
+:If [B](R,C)=0
+:Str1+"."→Str1
+:If [B](R,C)=1
+:Str1+"X"→Str1
+:If [B](R,C)=2
+:Str1+"O"→Str1
+:End
+:Output(R+1,1,Str1+"I")
+:End
+:Output(3,13,S)
+:Output(5,13,L)
+:1→U
+:If L≥4
+:2→U
+:If L≥9
+:3→U
+:Output(7,13,U)
+:Lbl WT
+:getKey→K
+:If K=45
+:Return
+:X→A
+:Y→B
+:D→E
+:If K=105
+:Goto HS
+:If K=34 or checkTmr(T)≥4-U
+:Goto FD
+:1→G
+:If K=24
+:A-1→A
+:If K=26
+:A+1→A
+:If K=25 and P≠5
+:remainder(E+1,4)→E
+:If A=X and E=D
+:Goto WT
+:Goto CK
+:Lbl FD
+:2→G
+:B+1→B
+:Goto CK
+:Lbl HS
+:3→G
+:B+1→B
+:Lbl HD
+:Goto CK
+:Lbl CK
+:0→H
+:For(I,1,L₄(P))
+:(P-1)*8+2*I-1→J
+:L₁(J)→M
+:L₁(J+1)→N
+:If E>0
+:Then
+:For(F,1,E)
+:M→V
+:0-N→M
+:V→N
+:End
+:End
+:A+M→C
+:B+N→R
+:C→L₂(2*I-1)
+:R→L₂(2*I)
+:If C<1 or C>8 or R<1 or R>8
+:Then
+:1→H
+:Else
+:If [A](R,C)>0
+:1→H
+:End
+:End
+:If H=0
+:Goto OK
+:If G=0
+:Goto GO
+:If G=1
+:Goto WT
+:For(I,1,L₄(P))
+:1→[A](L₃(2*I),L₃(2*I-1))
+:End
+:S+L₄(P)→S
+:8→R
+:0→Z
+:While R≥1
+:0→F
+:For(C,1,8)
+:F+[A](R,C)→F
+:End
+:If F=8
+:Then
+:For(N,R,2,⁻1)
+:For(C,1,8)
+:[A](N-1,C)→[A](N,C)
+:End
+:End
+:For(C,1,8)
+:0→[A](1,C)
+:End
+:Z+1→Z
+:Else
+:R-1→R
+:End
+:End
+:S+40*Z*Z→S
+:L+Z→L
+:Goto SP
+:Lbl GO
+:ClrHome
+:Output(2,1,"STACK OVERFLOW")
+:Output(4,1,"SCORE")
+:Output(4,10,S)
+:Output(5,1,"ROWS")
+:Output(5,10,L)
+:Output(8,1,"ENTER REPLAY. CLEAR EXIT")
+:0→K
+:Repeat K=105 or K=45
+:getKey→K
+:End
+:If K=105
+:Goto ST
+:Return

@@ -1,0 +1,21 @@
+PROGRAM:SMARTPLY
+:Lbl MN
+:Menu("SMART PLAY","DROP STACK",DS,"TRI FUSE",TF,"PIXEL RACER",PX,"KAREN MINI",KA,"CALCULUS LAB",CL,"EXIT",EX)
+:Lbl DS
+:prgmDROPSTK
+:Goto MN
+:Lbl TF
+:prgmTRIFUSE
+:Goto MN
+:Lbl PX
+:prgmPIXELRUN
+:Goto MN
+:Lbl KA
+:prgmKARENM
+:Goto MN
+:Lbl CL
+:prgmCALCLAB
+:Goto MN
+:Lbl EX
+:ClrHome
+:Return

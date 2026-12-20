@@ -1,0 +1,154 @@
+PROGRAM:KARENM
+:Lbl MN
+:Menu("KAREN MINI","FOCUS TIMER",FT,"CONVERT UNITS",UN,"STUDY COACH",SC,"PHYSICS NOTES",PH,"CALCULUS LAB",CL,"EXIT",EX)
+:Lbl FT
+:ClrHome
+:Input "WHOLE MINUTES",B
+:If B<1 or B>120 or B≠int(B)
+:Goto IV
+:60*B→D
+:startTmr→A
+:0→U
+:⁻1→P
+:ClrHome
+:Output(1,1,"FOCUS TIMER")
+:Output(4,1,"MIN       SEC")
+:Output(7,1,"ENTER PAUSE OR RESUME")
+:Output(8,1,"CLEAR BACK")
+:Lbl CK
+:getKey→K
+:If K=45
+:Goto MN
+:D→R
+:If U=0
+:D-checkTmr(A)→R
+:If R≤0
+:Goto DN
+:If K=105
+:Then
+:If U=0
+:Then
+:R→D
+:1→U
+:Output(6,1,"PAUSED ")
+:Else
+:startTmr→A
+:0→U
+:Output(6,1,"RUNNING")
+:End
+:End
+:If R≠P
+:Then
+:Output(3,1,"              ")
+:Output(3,1,int(R/60))
+:Output(3,11,R-60*int(R/60))
+:R→P
+:End
+:Goto CK
+:Lbl DN
+:ClrHome
+:Disp "FOCUS BLOCK COMPLETE"
+:Goto BK
+:Lbl IV
+:ClrHome
+:Disp "ENTER 1 TO 120 MIN"
+:Goto BK
+:Lbl UN
+:Menu("CONVERT UNITS","MPH TO KM/H",MK,"KM/H TO MPH",KM,"FT TO M",FM,"M TO FT",MF,"F TO C",FC,"C TO F",CF,"BACK",MN)
+:Lbl MK
+:1→N
+:Goto CV
+:Lbl KM
+:2→N
+:Goto CV
+:Lbl FM
+:3→N
+:Goto CV
+:Lbl MF
+:4→N
+:Goto CV
+:Lbl FC
+:5→N
+:Goto CV
+:Lbl CF
+:6→N
+:Lbl CV
+:ClrHome
+:Input "VALUE",V
+:If N=1
+:V*1.609344→R
+:If N=2
+:V/1.609344→R
+:If N=3
+:V*.3048→R
+:If N=4
+:V/.3048→R
+:If N=5
+:(V-32)*5/9→R
+:If N=6
+:V*9/5+32→R
+:ClrHome
+:Disp "CONVERTED VALUE",R
+:Pause
+:Goto UN
+:Lbl SC
+:Menu("STUDY COACH","STUCK ON A PROBLEM",ST,"EXAM PRACTICE",EP,"REVIEW A MISTAKE",RV,"BACK",MN)
+:Lbl ST
+:ClrHome
+:Disp "LIST WHAT YOU KNOW"
+:Disp "NAME THE UNKNOWN"
+:Disp "TRY A SMALL EXAMPLE"
+:Disp "WRITE ONE NEXT STEP"
+:Pause
+:Goto SC
+:Lbl EP
+:ClrHome
+:Disp "PICK 3 MIXED PROBLEMS"
+:Disp "SET A FOCUS TIMER"
+:Disp "TRY WITHOUT NOTES"
+:Disp "CHECK WHY AFTERWARD"
+:Pause
+:Goto SC
+:Lbl RV
+:ClrHome
+:Disp "FIND THE FIRST ERROR"
+:Disp "WHY DID IT HAPPEN?"
+:Disp "REDO WITHOUT LOOKING"
+:Disp "TRY ONE SIMILAR CASE"
+:Pause
+:Goto SC
+:Lbl PH
+:Menu("PHYSICS NOTES","MOTION",MO,"FORCES",FO,"ENERGY",EN,"BACK",MN)
+:Lbl MO
+:ClrHome
+:Disp "CONSTANT ACCEL"
+:Disp "V=V0+A*T"
+:Disp "DX=V0*T+A*T^2/2"
+:Disp "V^2=V0^2+2*A*DX"
+:Pause
+:Goto PH
+:Lbl FO
+:ClrHome
+:Disp "DRAW FORCE DIAGRAM"
+:Disp "NET F=M*A"
+:Disp "WEIGHT=M*G"
+:Disp "ON EARTH G=9.81 M/S^2"
+:Pause
+:Goto PH
+:Lbl EN
+:ClrHome
+:Disp "KE=M*V^2/2"
+:Disp "PE=M*G*H"
+:Disp "NET WORK=CHANGE IN KE"
+:Disp "SI ENERGY IN JOULES"
+:Pause
+:Goto PH
+:Lbl CL
+:prgmCALCLAB
+:Goto MN
+:Lbl BK
+:Pause
+:Goto MN
+:Lbl EX
+:ClrHome
+:Return

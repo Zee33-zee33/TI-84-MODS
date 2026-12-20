@@ -1,0 +1,17 @@
+TI-84 PLUS CE MODS
+------------------
+1. Unzip this package on your computer.
+2. Connect your TI-84 Plus CE and open TI Connect CE.
+3. Back up important variables, matrices A/B, lists L1-L4 and Str1.
+4. Send all six .8xp files to calculator RAM.
+5. Run SMARTPLY from PRGM. Individual programs also run directly.
+
+DROPSTK   Left/Right move, Up rotates, Down soft drops, Enter hard drops.
+TRIFUSE   Arrow keys slide. Three matching values fuse. Aim for 243.
+PIXELRUN  Left/Right steer. Dodge the traffic. Enter replays after a crash.
+KARENM    Timer, unit conversions, study tips, and physics notes.
+CALCLAB   Enter your function in Y1 from Y=, then run this program.
+CLEAR     Exit a game or stop the focus timer.
+
+More instructions:
+https://github.com/Zee33-zee33/TI-84-MODS
