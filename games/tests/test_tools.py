@@ -44,6 +44,11 @@ class CalculusTests(unittest.TestCase):
         self.assertAlmostEqual(forward.vars["M"],8/3)
         self.assertAlmostEqual(reverse.vars["M"],-8/3)
         self.assertEqual(same.vars["M"],0)
+        self.assertIn("AVERAGE UNDEFINED",same.writes)
+        self.assertAlmostEqual(forward.writes[-3],4/3)
+        self.assertAlmostEqual(forward.writes[-1],2)
+        self.assertAlmostEqual(reverse.writes[-3],4/3)
+        self.assertAlmostEqual(reverse.writes[-1],2)
 
     def test_stationary_point_bracket(self):
         lab = self.run_lab("SP",[0,4],graph=lambda x:(x-2)**2+3)

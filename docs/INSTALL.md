@@ -12,7 +12,7 @@ Target device: TI‑84 Plus CE with an English home-screen layout. The games use
 
 ## Partial install or update
 
-Send just the program you want and launch it directly from **PRGM**. Karen Mini's **Calculus Lab** shortcut also needs CALCLAB installed. SMARTPLY expects each of its menu targets to be installed. When updating an existing full install, use the newest files for both SMARTPLY and its menu targets.
+Send just the program you want and launch it directly from **PRGM**. Study Mini's **Calculus Lab** shortcut also needs CALCLAB installed. SMARTPLY expects each of its menu targets to be installed. When updating an existing full install, use the newest files for both SMARTPLY and its menu targets.
 
 ## Troubleshooting
 

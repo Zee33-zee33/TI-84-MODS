@@ -101,6 +101,13 @@ PROGRAM:CALCLAB
 :0-fnInt(Y₁,X,B,A)→M
 :ClrHome
 :Disp "SIGNED INTEGRAL",M
+:If A=B
+:Then
+:Disp "AVERAGE UNDEFINED"
+:Else
+:Disp "AVERAGE VALUE",M/(B-A)
+:Disp "SECANT SLOPE",(Y₁(B)-Y₁(A))/(B-A)
+:End
 :Goto BK
 :Lbl TN
 :ClrHome

@@ -43,7 +43,7 @@ This TI-BASIC edition uses the CE's home-screen grid as a monochrome road displa
 
 ## Study tools
 
-[Read the Karen Mini and Calculus Lab guide](../docs/STUDY_TOOLS.md) for controls, worked examples, and numerical model limitations.
+[Read the Study Mini and Calculus Lab guide](../docs/STUDY_TOOLS.md) for controls, worked examples, and numerical model limitations.
 
 ## Build and test
 

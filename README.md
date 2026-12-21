@@ -12,7 +12,7 @@ A collection of games and study tools for the **TI‑84 Plus CE**. The pack runs
 | Drop Stack | [DROPSTK.8xp](games/ce/DROPSTK.8xp) | Stack six shapes, clear rows, and keep up as gravity speeds up |
 | Tri Fuse | [TRIFUSE.8xp](games/ce/TRIFUSE.8xp) | Slide and fuse triples on a 4×4 board to reach 243 |
 | Pixel Racer | [PIXELRUN.8xp](games/ce/PIXELRUN.8xp) | Dodge traffic in three lanes as the road speeds up |
-| Karen Mini | [KARENM.8xp](games/ce/KARENM.8xp) | Use an offline focus timer, unit conversions, study coaching, and physics notes |
+| Study Mini | [KARENM.8xp](games/ce/KARENM.8xp) | Use an offline focus timer, unit conversions, study coaching, and physics notes |
 | Calculus Lab | [CALCLAB.8xp](games/ce/CALCLAB.8xp) | Numerically solve equations in Y₁, find slopes and tangent lines, integrate, and locate stationary points |
 
 For a full install, unzip the pack, send all six program files to calculator RAM using **TI Connect CE**, and run `SMARTPLY` from **PRGM**. With a partial install, open individual programs directly from **PRGM**.
